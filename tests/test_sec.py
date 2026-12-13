@@ -41,3 +41,9 @@ def test_is_private_ip_rfc1918_boundaries():
         assert sec_utils.is_private_ip(ip) is True
     for ip in ("100.64.0.1", "101.0.0.1", "172.15.255.255", "172.32.0.1", "203.0.113.45", "127.0.0.1"):
         assert sec_utils.is_private_ip(ip) is False
+
+
+def test_defang_ip_and_https():
+    assert sec_utils.defang("203.0.113.45") == "203[.]0[.]113[.]45"
+    assert sec_utils.defang("https://shop.sembaruthi.example/login") == "hxxps://shop[.]sembaruthi[.]example/login"
+    assert sec_utils.defang("sembaruthl.example") == "sembaruthl[.]example"
