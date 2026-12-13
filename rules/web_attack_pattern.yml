@@ -1,0 +1,30 @@
+title: Web Application Attack Pattern Probe
+id: 09175feb-9a50-4288-aa6c-4e97e60add2e
+status: experimental
+description: Detects HTTP requests containing path traversal, SQL injection, XSS, or sensitive file discovery patterns after URL decoding.
+author: Sembaruthi SOC trainee
+date: 2026-11-20
+logsource:
+  category: webserver
+  product: nginx
+detection:
+  selection:
+    path|contains:
+      - "../"
+      - "/etc/passwd"
+      - "' or '1'='1"
+      - "union select"
+      - "<script"
+      - "/.env"
+      - "/.git/"
+      - "/wp-admin"
+      - "/wp-login"
+      - "/backup/"
+  condition: selection
+falsepositives:
+  - Authorized web vulnerability scanners or penetration testing exercises
+  - Automated internet background noise probing common CMS paths
+level: high
+tags:
+  - attack.initial_access
+  - attack.t1190

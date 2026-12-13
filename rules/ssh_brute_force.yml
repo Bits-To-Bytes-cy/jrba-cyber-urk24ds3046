@@ -1,0 +1,22 @@
+title: SSH Brute Force Attempts
+id: 1238d569-f0c4-487d-8dd9-7dc461f3f88a
+status: experimental
+description: Detects a single source IP generating at least 10 failed SSH password logins within 5 minutes.
+author: Sembaruthi SOC trainee
+date: 2026-11-20
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection:
+    event: failed
+    method: password
+  timeframe: 5m
+  condition: selection | count() by ip >= 10
+falsepositives:
+  - Misconfigured automation scripts or monitoring probes retrying expired SSH credentials
+  - Legitimate administrators repeatedly mistyping passwords from a jump host
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1110.001

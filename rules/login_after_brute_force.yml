@@ -1,0 +1,23 @@
+title: Successful SSH Login After Brute Force Failures
+id: b413d11e-c839-4680-b075-b3e3d937e8a2
+status: experimental
+description: Detects an external IP achieving a password-based SSH login after at least 5 prior failed login attempts.
+author: Sembaruthi SOC trainee
+date: 2026-11-20
+logsource:
+  product: linux
+  service: sshd
+detection:
+  selection_failed:
+    event: failed
+  selection_accepted:
+    event: accepted
+    method: password
+  condition: selection_accepted following >= 5 selection_failed from same external ip
+falsepositives:
+  - Legitimate external user locked out by typos before entering the correct password
+level: critical
+tags:
+  - attack.initial_access
+  - attack.persistence
+  - attack.t1078

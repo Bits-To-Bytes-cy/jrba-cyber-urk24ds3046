@@ -1,0 +1,20 @@
+title: New Local Linux User Account Created
+id: c4af0e63-8eda-435e-bbcd-03d10c7b6f2c
+status: experimental
+description: Detects creation of a new local user account via useradd in Linux authentication logs.
+author: Sembaruthi SOC trainee
+date: 2026-11-20
+logsource:
+  product: linux
+  service: auth
+detection:
+  selection:
+    process: useradd
+    event: new_user
+  condition: selection
+falsepositives:
+  - Authorized system administration onboarding or configuration management provisioning
+level: high
+tags:
+  - attack.persistence
+  - attack.t1136.001
