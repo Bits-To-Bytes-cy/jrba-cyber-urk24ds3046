@@ -42,7 +42,7 @@ def shannon_entropy(s):
         return 0.0
     n = len(s)
     counts = {ch: s.count(ch) for ch in set(s)}
-    return round(-sum(c / n * math.log10(c / n) for c in counts.values()), 2) + 0.0
+    return round(-sum(c / n * math.log2(c / n) for c in counts.values()), 2) + 0.0
 
 
 def levenshtein(a, b):

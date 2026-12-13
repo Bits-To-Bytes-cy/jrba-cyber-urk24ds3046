@@ -47,3 +47,10 @@ def test_defang_ip_and_https():
     assert sec_utils.defang("203.0.113.45") == "203[.]0[.]113[.]45"
     assert sec_utils.defang("https://shop.sembaruthi.example/login") == "hxxps://shop[.]sembaruthi[.]example/login"
     assert sec_utils.defang("sembaruthl.example") == "sembaruthl[.]example"
+
+
+def test_shannon_entropy_bits():
+    assert sec_utils.shannon_entropy("") == 0.0
+    assert sec_utils.shannon_entropy("aaaa") == 0.0
+    assert sec_utils.shannon_entropy("ab") == 1.0
+    assert sec_utils.shannon_entropy("abcd") == 2.0
