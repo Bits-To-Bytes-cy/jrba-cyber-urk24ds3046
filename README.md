@@ -1,6 +1,6 @@
 # Sembaruthi Pharmacy Cybersecurity Incident Analysis (JRBA Section 2 — `jrba-cyber-urk24ds3046`)
 
-**Student:** Abhinav | **Register Number:** `URK24DS3046` | **College Code:** `777`
+**Student:** Abhinav Praveen | **Register Number:** `URK24DS3046` | **College Code:** `777`
 
 ## Overview
 
