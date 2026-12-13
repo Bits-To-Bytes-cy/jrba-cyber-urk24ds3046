@@ -54,3 +54,12 @@ def test_shannon_entropy_bits():
     assert sec_utils.shannon_entropy("aaaa") == 0.0
     assert sec_utils.shannon_entropy("ab") == 1.0
     assert sec_utils.shannon_entropy("abcd") == 2.0
+
+
+def test_roundup_cvss31_precision():
+    assert sec_utils.roundup(4.02) == 4.1
+    assert sec_utils.roundup(4.0) == 4.0
+    assert sec_utils.roundup(7.51) == 7.6
+    assert sec_utils.roundup(4.000000001) == 4.0
+    assert sec_utils.roundup(0.1 + 0.2) == 0.3
+    assert sec_utils.roundup(0.0) == 0.0
