@@ -34,3 +34,10 @@ from datetime import datetime
 def test_parse_syslog_ts_single_digit_day():
     assert sec_utils.parse_syslog_ts("Nov 18 02:10:03", 2026) == datetime(2026, 11, 18, 2, 10, 3)
     assert sec_utils.parse_syslog_ts("Nov  8 02:10:03", 2026) == datetime(2026, 11, 8, 2, 10, 3)
+
+
+def test_is_private_ip_rfc1918_boundaries():
+    for ip in ("10.20.0.31", "172.16.0.1", "172.31.5.1", "192.168.1.1"):
+        assert sec_utils.is_private_ip(ip) is True
+    for ip in ("100.64.0.1", "101.0.0.1", "172.15.255.255", "172.32.0.1", "203.0.113.45", "127.0.0.1"):
+        assert sec_utils.is_private_ip(ip) is False
